@@ -12,9 +12,12 @@ const STAR_TYPES = [
   { tone: 'white', core: '#ffffff', mid: '#fff3e8', edge: '#c8b8ff' },
 ];
 
-/** The fixed shape of the Reach: where each system sits, how far out it is, and what it may hold. */
+/**
+ * The fixed shape of the Reach: where each system sits, how far out it is, and what it may hold.
+ * `home` fixes the first system's planet bearings so its worlds face the home station.
+ */
 const LAYOUT = [
-  { x: 3700, y: 2900, tier: 1, star: 0, radius: 120, kinds: ['rocky', 'ocean', 'gas'] },
+  { x: 3700, y: 2900, tier: 1, star: 0, radius: 120, kinds: ['rocky', 'ocean', 'gas'], home: [2.6, -2.85, Math.PI] },
   { x: 3500, y: 6500, tier: 1, star: 1, radius: 90, kinds: ['lava', 'rocky', 'ice'] },
   { x: 7200, y: 2100, tier: 2, star: 2, radius: 140, kinds: ['ice', 'crystal', 'violet', 'rocky'] },
   { x: 7600, y: 6300, tier: 2, star: 0, radius: 125, kinds: ['toxic', 'gas', 'ocean', 'lava'] },
@@ -62,6 +65,7 @@ export function generateSector(seed) {
       const r = rng.range(lo, hi);
       orbit += r + rng.range(90, 170);
       angle += rng.range(1.4, 2.6);
+      if (plan.home) angle = plan.home[k];
       const planet = {
         id: `p-${index}-${k}`,
         kind,

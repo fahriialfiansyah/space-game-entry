@@ -70,19 +70,17 @@ function stageFlight(game) {
   passDays(game, 8);
   game.ship.fuel = 64;
   game.ship.hull = 81;
-  const south = sector.systems[1];
-  setWaypointNear(game, south.x, south.y);
-  const toStar = Math.atan2(near.y - giant.y, near.x - giant.x);
-  placeShip(game, giant, 150, toStar - 0.45, toStar - Math.PI / 2, 30);
-  game.ship.angle = toStar - 0.7;
+  const far = sector.systems[4];
+  setWaypointNear(game, far.x, far.y);
+  placeShip(game, giant, 170, 0.25, 0.6, 40);
+  game.ship.angle = 0.05;
   game.toasts.length = 0;
   completeSurvey(game, ocean);
   play(game, 0.2, { thrust: true });
   play(game, 1.0, { thrust: true, scan: true });
-  const zoom = 0.84;
-  game.camera.zoom = zoom;
-  game.camera.x = game.ship.x + 230 / zoom;
-  game.camera.y = near.y - 80 / zoom;
+  game.camera.zoom = 0.64;
+  game.camera.x = near.x - 520;
+  game.camera.y = near.y + 10;
 }
 
 /** Mid-run planning: most of the Reach charted, two fragments held, a route plotted to the last beacon. */

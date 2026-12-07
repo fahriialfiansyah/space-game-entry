@@ -348,6 +348,11 @@ export function drawWaypoint(ctx, game, view) {
     ctx.stroke();
   }
   const short = trip.fuel > ship.fuel;
+  ctx.fillStyle = 'rgba(4, 8, 18, 0.78)';
+  ctx.beginPath();
+  ctx.roundRect(x - 92, y - 44, 184, 24, 6);
+  ctx.roundRect(x - 92, y + 20, 184, 22, 6);
+  ctx.fill();
   ctx.textAlign = 'center';
   ctx.font = `700 13px ${FONT}`;
   ctx.fillStyle = COLORS.scan;

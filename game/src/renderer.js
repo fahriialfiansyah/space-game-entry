@@ -108,5 +108,5 @@ function drawSpace(ctx, game, art, view) {
   drawPrediction(ctx, predictPath(ship, sector), view);
   drawScanBeam(ctx, game, view);
   drawParticles(ctx, game.particles, view);
-  drawShip(ctx, ship, view.sx(ship.x), view.sy(ship.y), Math.max(1, view.zoom * 1.6), game.clock);
+  drawShip(ctx, ship, view.sx(ship.x), view.sy(ship.y), Math.max(1.35, view.zoom * 1.8), game.clock);
 }
